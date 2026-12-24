@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y python3 zip libxml2-utils
+
+      - name: Validate SVG/XML files
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS= read -r -d '' f; do
+            if ! xmllint --noout "$f"; then
+              echo "INVALID: $f"
+              failed=1
+            fi
+          done < <(find assets plasma-widget docs -type f \( -name '*.svg' -o -name '*.xml' \) -print0)
+          exit $failed
+
+      - name: Build plasmoid package
+        run: |
+          set -euo pipefail
+          chmod +x build.sh
+          ./build.sh package
+          test -f dist/zafkiel-clock-v0.1.plasmoid
+
+      - name: Verify package contents
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile, sys
+          z = zipfile.ZipFile('dist/zafkiel-clock-v0.1.plasmoid')
+          names = set(z.namelist())
+          required = [
+              'metadata.json',
+              'metadata.png',
+              'contents/ui/main.qml',
+              'contents/ui/configGeneral.qml',
+              'contents/config/main.xml',
+              'contents/config/config.qml',
+          ]
+          missing = [r for r in required if r not in names]
+          if missing:
+              print('Missing:', missing)
+              sys.exit(1)
+          print('OK:', len(names), 'entries')
+          PY
+
+      - name: Validate metadata.json
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open('plasma-widget/metadata.json'))
+          k=d['KPlugin']
+          assert k['Id'] == 'zafkiel-clock'
+          assert k['Name'] == 'Zafkiel Clock'
+          print('metadata ok')
+          PY

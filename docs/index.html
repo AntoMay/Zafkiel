@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAFKIEL CLOCK PREVIEW</title>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: transparent;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #e8d3b0;
+    }
+    .preview {
+      width: min(720px, 94vw);
+      padding: 20px;
+      box-sizing: border-box;
+      background: transparent;
+      border: 1px solid #7a5a43;
+      border-radius: 16px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #e8d3b0;
+    }
+    .clock {
+      position: relative;
+      width: min(560px, 86vw);
+      aspect-ratio: 1/1;
+      margin: 0 auto;
+    }
+    .clock img, .clock .layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+    }
+    .gear, .hand {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+    .hand { transform-origin: 50% 50%; }
+  </style>
+</head>
+<body>
+  <div class="preview">
+    <h1>ZAFKIEL CLOCK PREVIEW</h1>
+    <div class="clock" id="clock">
+      <img class="layer" src="../assets/layers/gear-bg.svg" alt="">
+      <div class="gear" id="gear-gear-6"><img class="layer" src="../assets/layers/gear-6.svg" alt=""></div>
+      <div class="gear" id="gear-gear-3"><img class="layer" src="../assets/layers/gear-3.svg" alt=""></div>
+      <div class="gear" id="gear-gear-1"><img class="layer" src="../assets/layers/gear-1.svg" alt=""></div>
+      <div class="gear" id="gear-gear-2"><img class="layer" src="../assets/layers/gear-2.svg" alt=""></div>
+      <div class="gear" id="gear-gear-5"><img class="layer" src="../assets/layers/gear-5.svg" alt=""></div>
+      <div class="gear" id="gear-gear-4"><img class="layer" src="../assets/layers/gear-4.svg" alt=""></div>
+      <div class="gear" id="gear-gear-plate"><img class="layer" src="../assets/layers/gear-plate.svg" alt=""></div>
+      <img class="layer" src="../assets/layers/dial-ring.svg" alt="">
+      <div class="hand" id="hourHand"><img class="layer" src="../assets/layers/hour-hand.svg" alt=""></div>
+      <div class="hand" id="minuteHand"><img class="layer" src="../assets/layers/minute-hand.svg" alt=""></div>
+      <div class="hand" id="secondHand"><img class="layer" src="../assets/layers/second-hand.svg" alt=""></div>
+      <img class="layer" src="../assets/layers/center-cap.svg" alt="">
+    </div>
+  </div>
+
+<script>
+const gearSpecs = [
+  { id: "gear-gear-6", cx: 700, cy: 652, dir: 1, period: 52.5 },
+  { id: "gear-gear-3", cx: 415, cy: 679, dir: 1, period: 105 },
+  { id: "gear-gear-1", cx: 585, cy: 394, dir: 1, period: 60 },
+  { id: "gear-gear-2", cx: 504, cy: 490, dir: -1, period: 52.5 },
+  { id: "gear-gear-5", cx: 731, cy: 508, dir: -1, period: 97.5 },
+  { id: "gear-gear-4", cx: 676, cy: 751, dir: -1, period: 75 },
+  { id: "gear-gear-plate", cx: 600, cy: 600, dir: 0, period: 1 }
+];
+
+function updateClock() {
+  const now = new Date();
+  const ms = now.getMilliseconds();
+  const sec = now.getSeconds() + ms/1000;
+  const min = now.getMinutes() + sec/60;
+  const hr = (now.getHours() % 12) + min/60;
+  document.getElementById('hourHand').style.transform = `rotate(${hr*30}deg)`;
+  document.getElementById('minuteHand').style.transform = `rotate(${min*6}deg)`;
+  document.getElementById('secondHand').style.transform = `rotate(${sec*6}deg)`;
+}
+
+function animateGears(ts) {
+  const t = ts / 1000;
+  for (const g of gearSpecs) {
+    const el = document.getElementById(g.id);
+    if (!el) continue;
+    if (g.dir === 0) { el.style.transform = 'none'; continue; }
+    const angle = (t / g.period) * 360 * g.dir;
+    const ox = (g.cx / 1200) * 100;
+    const oy = (g.cy / 1200) * 100;
+    el.style.transformOrigin = `${ox}% ${oy}%`;
+    el.style.transform = `rotate(${angle}deg)`;
+  }
+  requestAnimationFrame(animateGears);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+requestAnimationFrame(animateGears);
+</script>
+</body>
+</html>

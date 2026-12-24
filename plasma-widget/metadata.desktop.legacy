@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Zafkiel Clock
+Comment=Jam Zafkiel — Tokisaki Kurumi (Date A Live).
+Type=Service
+ServiceTypes=Plasma/Applet
+X-KDE-PluginInfo-Author=Zafkiel Project
+X-KDE-PluginInfo-Email=
+X-KDE-PluginInfo-Name=zafkiel-clock
+X-KDE-PluginInfo-Version=0.1
+X-KDE-PluginInfo-Website=
+X-KDE-PluginInfo-Category=Date and Time
+X-KDE-PluginInfo-Depends=
+X-KDE-PluginInfo-License=Fan-made
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=declarativeappletscript
+X-Plasma-MainScript=ui/main.qml

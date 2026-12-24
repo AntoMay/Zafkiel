@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Zafkiel Project"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Jam Zafkiel — Tokisaki Kurumi (Date A Live).",
+        "FormFactors": [
+            "desktop",
+            "tablet"
+        ],
+        "Id": "zafkiel-clock",
+        "License": "Fan-made",
+        "Name": "Zafkiel Clock",
+        "Version": "0.1"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
