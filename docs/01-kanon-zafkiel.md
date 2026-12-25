@@ -2,7 +2,7 @@
 
 > Kumpulan fakta kanon *Date A Live* mengenai **Zafkiel**, Malaikat (Angel) milik **Tokisaki Kurumi**.
 > Semua klaim ditandai dengan sumber di bagian [Sumber](#sumber). Bagian ini sengaja memisahkan
-> **fakta kanon** dari **interpretasi desain** yang dipakai untuk widget (lihat `02-part-demipart.md`).
+> **fakta kanon** dari **interpretasi desain** yang dipakai untuk widget.
 
 ---
 
@@ -105,9 +105,9 @@ Elemen ini penting agar widget tidak hanya "jam Romawi", tetapi tetap **identik 
 
 ## Sumber
 
-1. **Date A Live Wiki (Fandom) — Zafkiel** (wikitext kanon, diarsipkan di `research/raw/zafkiel.wiki`): https://date-a-live.fandom.com/wiki/Zafkiel
-2. **Date A Live Wiki — Kurumi Tokisaki** (`research/raw/Kurumi_Tokisaki.wiki`): https://date-a-live.fandom.com/wiki/Tokisaki_Kurumi
-3. **Date A Live Wiki — Sephira Crystals** (`research/raw/Sephira_Crystals.wiki`): https://date-a-live.fandom.com/wiki/Sephira_Crystals
+1. **Date A Live Wiki (Fandom) — Zafkiel**: https://date-a-live.fandom.com/wiki/Zafkiel
+2. **Date A Live Wiki — Kurumi Tokisaki**: https://date-a-live.fandom.com/wiki/Tokisaki_Kurumi
+3. **Date A Live Wiki — Sephira Crystals**: https://date-a-live.fandom.com/wiki/Sephira_Crystals
 4. **Wikipedia — Tokisaki Kurumi / List of Date A Live characters**: https://en.wikipedia.org/wiki/Tokisaki_Kurumi
-5. Referensi visual frame anime Episode 9 (`research/raw/images/`): `Kurumi_summons_her_angel.jpg`, `Kurumi_summons_Zafkiel.png`, `Kurumi_Gun.png`, `Kurumi_clock.gif`.
+5. Referensi visual: frame anime Episode 9.
 6. Rujukan dalam-charter: *Date A Live* Vol. 3 Ch. 3, Vol. 16 (*Kurumi Refrain*), Vol. 18 Ch. 1, *Date A Live Material 2*.

@@ -9,10 +9,10 @@ import org.kde.plasma.plasmoid 2.0
 
 /**
  * Zafkiel Clock — KDE Plasma 6 Applet (Qt6)
- * Basis: wajah jam murni + roda gigi bergerak + 3 jarum fungsional dari
- *        Inspired by Tokisaki Kurumi's Zafkiel (Date A Live).
+ * Wajah jam murni + roda gigi bergerak + 3 jarum fungsional.
+ * Terinspirasi Zafkiel milik Tokisaki Kurumi (Date A Live).
  * Tidak ada casing, bezel, aperture rim, strap, lug, atau crown.
- * Palet & geometri: docs/02-part-demipart.md, docs/03-palet-warna.md
+ * Aset & geometri mengikuti SVG layer di assets/layers/.
  */
 PlasmoidItem {
     id: root
@@ -75,7 +75,7 @@ PlasmoidItem {
     ]
 
     readonly property var bullets: {
-        var lang = (plasmoid.configuration && plasmoid.configuration.labelLanguage) ? plasmoid.configuration.labelLanguage : "id";
+        var lang = (Plasmoid.configuration && Plasmoid.configuration.labelLanguage) ? Plasmoid.configuration.labelLanguage : "id";
         if (lang === "en") return bulletsEn;
         if (lang === "romaji") return bulletsRomaji;
         return bulletsId;
@@ -104,9 +104,9 @@ PlasmoidItem {
     property real minuteAngle: (now.getMinutes() + now.getSeconds() / 60.0) * 6.0
     property real secondAngle: now.getSeconds() * 6.0
 
-    // Parts 01-04: cincin menit, wajah jam, angka Romawi, ornamen berlian
+    // Latar gelap di balik gearwork
     Image {
-        id: dialFace
+        id: gearBackground
         source: "../images/gear-bg.svg"
         anchors.centerIn: parent
         width: root.clockSize
@@ -115,9 +115,9 @@ PlasmoidItem {
     }
 
 
-    // Part 08b-f: 5 roda gigi yang berputar independen
+    // 6 roda gigi berputar independen + gear-plate statis
     Item {
-        anchors.fill: dialFace
+        anchors.fill: gearBackground
         Repeater {
         model: root.gearSpecs
         Image {
@@ -143,8 +143,9 @@ PlasmoidItem {
     }
     }
 
+    // Parts 01-04: cincin menit, wajah jam, angka Romawi, ornamen berlian
     Image {
-        anchors.fill: dialFace
+        anchors.fill: gearBackground
         source: "../images/dial-ring.svg"
     }
 

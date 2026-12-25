@@ -55,6 +55,21 @@ jobs:
           print('OK:', len(names), 'entries')
           PY
 
+      - name: Verify docs preview assets
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, sys
+          docs = pathlib.Path('docs')
+          html = (docs / 'index.html').read_text()
+          srcs = re.findall(r'src="([^"]+)"', html)
+          missing = [s for s in srcs if not (docs / s).resolve().is_file()]
+          if missing:
+              print('Missing docs assets:', missing)
+              sys.exit(1)
+          print('docs assets ok:', len(srcs), 'references')
+          PY
+
       - name: Validate metadata.json
         run: |
           python3 - <<'PY'
