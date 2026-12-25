@@ -80,6 +80,8 @@
   </div>
 
 <script>
+const VIEWBOX_ORIGIN = 220;
+const VIEWBOX_SIZE = 760;
 const gearSpecs = [
   { id: "gear-gear-6", cx: 700, cy: 652, dir: 1, period: 52.5 },
   { id: "gear-gear-3", cx: 415, cy: 679, dir: 1, period: 105 },
@@ -108,8 +110,8 @@ function animateGears(ts) {
     if (!el) continue;
     if (g.dir === 0) { el.style.transform = 'none'; continue; }
     const angle = (t / g.period) * 360 * g.dir;
-    const ox = (g.cx / 1200) * 100;
-    const oy = (g.cy / 1200) * 100;
+    const ox = ((g.cx - VIEWBOX_ORIGIN) / VIEWBOX_SIZE) * 100;
+    const oy = ((g.cy - VIEWBOX_ORIGIN) / VIEWBOX_SIZE) * 100;
     el.style.transformOrigin = `${ox}% ${oy}%`;
     el.style.transform = `rotate(${angle}deg)`;
   }

@@ -81,6 +81,11 @@ PlasmoidItem {
         return bulletsId;
     }
 
+    // Koordinat artwork memakai viewBox 220 220 760 760 (crop pas cincin luar).
+    readonly property real viewBoxOrigin: 220
+    readonly property real viewBoxSize: 760
+    readonly property real clockUnit: root.clockSize / root.viewBoxSize
+
     // Each gear rotates around its own axle; speed ~ inverse of tooth count,
     // alternating direction to emulate meshing clockwork.
     readonly property var gearSpecs: [
@@ -129,8 +134,8 @@ PlasmoidItem {
             height: root.clockSize
             asynchronous: true
             transform: Rotation {
-                origin.x: root.clockSize * (gearImg.modelData.cx / 1200.0)
-                origin.y: root.clockSize * (gearImg.modelData.cy / 1200.0)
+                origin.x: root.clockUnit * (gearImg.modelData.cx - root.viewBoxOrigin)
+                origin.y: root.clockUnit * (gearImg.modelData.cy - root.viewBoxOrigin)
                 NumberAnimation on angle {
                     from: 0
                     to: 360 * gearImg.modelData.dir
@@ -189,17 +194,17 @@ PlasmoidItem {
         height: root.clockSize
     }
 
-    // 12 hotspot peluru kanon pada angka Romawi (r = 280/1200)
+    // 12 hotspot peluru kanon pada angka Romawi (r = 280 satuan artwork)
     Repeater {
         model: 12
         Item {
             required property int index
             property real angleRad: (index * 30 - 90) * Math.PI / 180.0
-            property real radius: root.clockSize * (280.0 / 1200.0)
-            x: root.width / 2 + radius * Math.cos(angleRad) - root.clockSize * 0.035
-            y: root.height / 2 + radius * Math.sin(angleRad) - root.clockSize * 0.035
-            width: root.clockSize * 0.07
-            height: root.clockSize * 0.07
+            property real radius: root.clockUnit * 280.0
+            x: root.width / 2 + radius * Math.cos(angleRad) - root.clockUnit * 42.0
+            y: root.height / 2 + radius * Math.sin(angleRad) - root.clockUnit * 42.0
+            width: root.clockUnit * 84.0
+            height: root.clockUnit * 84.0
 
             MouseArea {
                 anchors.fill: parent
@@ -211,8 +216,8 @@ PlasmoidItem {
 
             Rectangle {
                 anchors.centerIn: parent
-                width: root.clockSize * 0.025
-                height: root.clockSize * 0.025
+                width: root.clockUnit * 30.0
+                height: root.clockUnit * 30.0
                 radius: width / 2
                 color: "transparent"
                 border.width: root.selectedBullet === index ? 2 : 0
