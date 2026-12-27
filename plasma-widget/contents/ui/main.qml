@@ -102,7 +102,11 @@ PlasmoidItem {
         interval: 1000
         running: true
         repeat: true
-        onTriggered: root.now = new Date()
+        triggeredOnStart: true
+        onTriggered: {
+            root.now = new Date()
+            interval = Math.max(100, 1000 - root.now.getMilliseconds() + 20)
+        }
     }
 
     property real hourAngle: ((now.getHours() % 12) + now.getMinutes() / 60.0) * 30.0
